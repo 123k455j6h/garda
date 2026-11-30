@@ -1,12 +1,15 @@
+import { brands, type BrandId, isBrand } from "@/data/brands";
+
 export type WeaponId = "sabre" | "epee" | "foil";
 export type CategoryId = "clothing" | "mask" | "electric" | "glove" | "shoe";
-export type Line = "HUAYANG" | "FEIYING" | "JINLU";
+export type { BrandId };
+export { isBrand };
 
 export type Product = {
   id: string;
   name: string;
   short: string;
-  line: Line;
+  line: BrandId;
   weapons: WeaponId[];
   category: CategoryId;
   price: number;
@@ -682,6 +685,409 @@ const products: Product[] = [
       ["Цех", "FEIYING, Уси"],
     ]),
   },
+  {
+    id: "jacket-alpha",
+    name: "Куртка Alpha 350N",
+    short: "Куртка Alpha",
+    line: "alphastar",
+    weapons: ALL,
+    category: "clothing",
+    price: 14900,
+    image: "/gear/jacket.jpg",
+    blurb: "Клубный крой Allstar Alpha. Молния смещена.",
+    story:
+      "Линейка Alpha, которую ищут как Alphastar. Плотность 350N по заявке Allstar, посадка свободнее турнирных 800N. Нагрудник под куртку всё равно обязателен. Клейма FIE на этой партии нет.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitJacket,
+    stock: "Под заказ · 10–16 дней",
+    specs: specs([
+      ["Плотность", "350N, заявка Allstar"],
+      ["Линейка", "Alpha"],
+      ["Застёжка", "смещённая молния"],
+      ["Марка", "Allstar, Ройтлинген"],
+      ["Куда", "клуб"],
+    ]),
+  },
+  {
+    id: "mask-uhlmann",
+    name: "Маска Uhlmann",
+    short: "Маска Uhlmann",
+    line: "uhlmann",
+    weapons: ["foil"],
+    category: "mask",
+    price: 27400,
+    image: "/gear/mask-foil.jpg",
+    blurb: "Рапирная, с металлическим воротником.",
+    story:
+      "Немецкая маска под рапиру: воротник проводит ток и замыкает цепь вместе с ламе. На шпагу этот крой не берут — там воротник должен быть глухим.",
+    hand: false,
+    sizeLabel: "Обхват",
+    sizes: MASK,
+    fit: fitMask,
+    stock: "Под заказ · 14–20 дней",
+    specs: specs([
+      ["Оружие", "рапира"],
+      ["Воротник", "металлический"],
+      ["Сетка", "сталь"],
+      ["Марка", "Uhlmann"],
+      ["Куда", "клуб и старты без проверки клейма"],
+    ]),
+  },
+  {
+    id: "shoes-lp",
+    name: "Туфли Leon Paul",
+    short: "Туфли LP",
+    line: "leon-paul",
+    weapons: ALL,
+    category: "shoe",
+    price: 16800,
+    image: "/gear/shoes.jpg",
+    blurb: "Узкая колодка, подошва почти без каблука.",
+    story:
+      "Лондонская пара под металлическую дорожку. Пятка держит серию флешей лучше клубных туфель Уси, носок не разъезжается. Оружие на колодку не влияет.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: SHOE,
+    fit: fitShoe,
+    stock: "Под заказ · 12–18 дней",
+    specs: specs([
+      ["Подошва", "тонкая, немаркая"],
+      ["Колодка", "узкая"],
+      ["Профиль", "низкий"],
+      ["Марка", "Leon Paul, Лондон"],
+    ]),
+  },
+  {
+    id: "knickers-pbt",
+    name: "Бриджи PBT стретч",
+    short: "Бриджи PBT",
+    line: "pbt",
+    weapons: ALL,
+    category: "clothing",
+    price: 9200,
+    image: "/gear/knickers.jpg",
+    blurb: "Тянутся в выпаде, край под коленом.",
+    story:
+      "Венгерские бриджи ближе к телу, чем хлопок. Резинка не даёт краю задраться. Имеет смысл мерить вместе с курткой: стретч садится на размер плотнее.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitKnickers,
+    stock: "Под заказ · 12–18 дней",
+    specs: specs([
+      ["Ткань", "стретч"],
+      ["Длина", "ниже колена"],
+      ["Марка", "PBT, Будапешт"],
+      ["Куда", "зал"],
+    ]),
+  },
+  {
+    id: "lame-fwf",
+    name: "Ламе FWF сабельное",
+    short: "Ламе FWF",
+    line: "fwf",
+    weapons: ["sabre"],
+    category: "electric",
+    price: 18900,
+    image: "/gear/lame-sabre.jpg",
+    blurb: "С рукавами. Удар в предплечье должен замыкаться.",
+    story:
+      "Сабельная электрокуртка FWF закрывает руки. Это не защитная куртка: под ламе остаются белая куртка и нагрудник. Провод к маске в комплект не входит.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitLame,
+    stock: "Под заказ · 14–20 дней",
+    specs: specs([
+      ["Оружие", "сабля"],
+      ["Крой", "с рукавами"],
+      ["Материал", "токопроводящая ткань"],
+      ["Марка", "FWF"],
+    ]),
+  },
+  {
+    id: "mask-prieur",
+    name: "Маска Prieur шпажная",
+    short: "Маска Prieur",
+    line: "prieur",
+    weapons: ["epee"],
+    category: "mask",
+    price: 15600,
+    image: "/gear/mask-epee.jpg",
+    blurb: "Глухой тканевый воротник, без тока.",
+    story:
+      "На шпаге шея не должна проводить. Воротник Prieur тканевый и сидит плотно, чтобы клинок не прошёл сбоку. Рапирный металлический воротник сюда не подходит.",
+    hand: false,
+    sizeLabel: "Обхват",
+    sizes: MASK,
+    fit: fitMask,
+    stock: "Под заказ · 14–20 дней",
+    specs: specs([
+      ["Оружие", "шпага"],
+      ["Воротник", "ткань, не проводит"],
+      ["Марка", "Prieur, Франция"],
+    ]),
+  },
+  {
+    id: "glove-carmimari",
+    name: "Перчатка Carmimari",
+    short: "Перчатка Carmimari",
+    line: "carmimari",
+    weapons: ["foil", "epee"],
+    category: "glove",
+    price: 6100,
+    image: "/gear/glove.jpg",
+    blurb: "Короткая. На рапиру и шпагу.",
+    story:
+      "Итальянская перчатка без сабельной манжеты. Номер — обхват ладони. Правая, если оружие в правой руке.",
+    hand: true,
+    sizeLabel: "Ладонь, см",
+    sizes: GLOVE,
+    fit: fitGlove,
+    stock: "Под заказ · 12–18 дней",
+    specs: specs([
+      ["Оружие", "рапира и шпага"],
+      ["Манжета", "короткая"],
+      ["Марка", "Carmimari"],
+    ]),
+  },
+  {
+    id: "jacket-stm",
+    name: "Куртка СтМ 350N",
+    short: "Куртка СтМ",
+    line: "stm",
+    weapons: ALL,
+    category: "clothing",
+    price: 7800,
+    image: "/gear/jacket.jpg",
+    blurb: "Клубная. Клинки СтМ здесь не продаём.",
+    story:
+      "Белая куртка под маркой СтМ. Молния смещена от центра, плотность 350N по заявке поставщика. Клинки и проклейка в эту витрину не входят.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitJacket,
+    stock: "Под заказ · 10–14 дней",
+    specs: specs([
+      ["Плотность", "350N, заявка поставщика"],
+      ["Застёжка", "смещённая молния"],
+      ["Марка", "СтМ"],
+      ["Куда", "клуб"],
+    ]),
+  },
+  {
+    id: "lame-absolute",
+    name: "Ламе Absolute рапирное",
+    short: "Ламе Absolute",
+    line: "absolute",
+    weapons: ["foil"],
+    category: "electric",
+    price: 11200,
+    image: "/gear/lame-foil.jpg",
+    blurb: "Без рукавов. Поражаемая поверхность — туловище.",
+    story:
+      "Рапирное ламе Absolute сидит поверх куртки и не закрывает руки: они вне зачёта. Складка под курткой означает, что размер велик.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitLame,
+    stock: "Под заказ · 14–20 дней",
+    specs: specs([
+      ["Оружие", "рапира"],
+      ["Крой", "без рукавов"],
+      ["Марка", "Absolute, США"],
+    ]),
+  },
+  {
+    id: "glove-bg",
+    name: "Перчатка Blue Gauntlet",
+    short: "Перчатка BG",
+    line: "bg",
+    weapons: ["sabre"],
+    category: "glove",
+    price: 7200,
+    image: "/gear/glove-sabre.jpg",
+    blurb: "Длинная манжета на рукав куртки.",
+    story:
+      "Сабельная перчатка Blue Gauntlet. Манжета должна перекрывать рукав, а не заканчиваться на запястье. Токопроводящий вариант лежит отдельно, в электродах.",
+    hand: true,
+    sizeLabel: "Манжета",
+    sizes: SABRE_GLOVE,
+    fit: fitSabreGlove,
+    stock: "Под заказ · 12–18 дней",
+    specs: specs([
+      ["Оружие", "сабля"],
+      ["Манжета", "длинная"],
+      ["Марка", "Blue Gauntlet"],
+    ]),
+  },
+  {
+    id: "jacket-klinok",
+    name: "Куртка «Клинок» 350N",
+    short: "Куртка Клинок",
+    line: "klinok",
+    weapons: ALL,
+    category: "clothing",
+    price: 6900,
+    image: "/gear/jacket.jpg",
+    blurb: "Московская клубная. Под неё нужен нагрудник.",
+    story:
+      "Белая куртка полки «Клинок» для учебной группы. Европейский размер по груди поверх пластины. Турнирный класс и клеймо FIE не заявлены.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitJacket,
+    stock: "Со склада · отправка 3 дня",
+    specs: specs([
+      ["Плотность", "350N, заявка поставщика"],
+      ["Застёжка", "смещённая молния"],
+      ["Марка", "Клинок, Москва"],
+      ["Куда", "учебная группа"],
+    ]),
+  },
+  {
+    id: "mask-ilman",
+    name: "Маска Ilman рапирная",
+    short: "Маска Ilman",
+    line: "ilman",
+    weapons: ["foil"],
+    category: "mask",
+    price: 8400,
+    image: "/gear/mask-foil.jpg",
+    blurb: "Металлический воротник, ремень на затылке.",
+    story:
+      "Клубная рапирная маска Ilman. Воротник проводит ток и встречается с ламе. На шпагу не подходит: там воротник должен быть тканевым.",
+    hand: false,
+    sizeLabel: "Обхват",
+    sizes: MASK,
+    fit: fitMask,
+    stock: "Со склада · отправка 3 дня",
+    specs: specs([
+      ["Оружие", "рапира"],
+      ["Воротник", "металлический"],
+      ["Марка", "Ilman"],
+      ["Куда", "учебная группа"],
+    ]),
+  },
+  {
+    id: "jacket-radical",
+    name: "Куртка Radical стретч",
+    short: "Куртка Radical",
+    line: "radical",
+    weapons: ALL,
+    category: "clothing",
+    price: 21400,
+    image: "/gear/jacket.jpg",
+    blurb: "Тянется в флеше. 800N по заявке марки.",
+    story:
+      "Английский стретч вместо плотного хлопка. Цех заявляет турнирную плотность. Клейма FIE на партии, которая едет к нам, нет — это написано прямо, чтобы не путать с омологированной формой.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitJacket,
+    stock: "Под заказ · 14–21 день",
+    specs: specs([
+      ["Плотность", "800N, заявка Radical"],
+      ["Ткань", "стретч"],
+      ["Марка", "Radical, Великобритания"],
+      ["Куда", "зал и старты без клейма FIE"],
+    ]),
+  },
+  {
+    id: "glove-santelli",
+    name: "Перчатка Santelli",
+    short: "Перчатка Santelli",
+    line: "santelli",
+    weapons: ["foil", "epee"],
+    category: "glove",
+    price: 8900,
+    image: "/gear/glove.jpg",
+    blurb: "Короткая, с держащим слоем на ладони.",
+    story:
+      "Нью-йоркская короткая перчатка. Ладонь не скользит по рукояти. Для сабли манжета слишком короткая — там нужна отдельная модель.",
+    hand: true,
+    sizeLabel: "Ладонь, см",
+    sizes: GLOVE,
+    fit: fitGlove,
+    stock: "Под заказ · 16–22 дня",
+    specs: specs([
+      ["Оружие", "рапира и шпага"],
+      ["Манжета", "короткая"],
+      ["Ладонь", "держащий слой"],
+      ["Марка", "Santelli"],
+    ]),
+  },
+  {
+    id: "mask-gajardoni",
+    name: "Маска Gajardoni сабельная",
+    short: "Маска Gajardoni",
+    line: "gajardoni",
+    weapons: ["sabre"],
+    category: "mask",
+    price: 13200,
+    image: "/gear/mask-sabre.jpg",
+    blurb: "Широкий токопроводящий ворот. Клинки не продаём.",
+    story:
+      "Сабельная маска: ворот из токопроводящей ткани, потому что шея в зоне и удар, и укола. Клинки Gajardoni в каталог не входят.",
+    hand: false,
+    sizeLabel: "Обхват",
+    sizes: MASK,
+    fit: fitMask,
+    stock: "Под заказ · 14–20 дней",
+    specs: specs([
+      ["Оружие", "сабля"],
+      ["Воротник", "ламе, широкий"],
+      ["Марка", "Gajardoni"],
+    ]),
+  },
+  {
+    id: "lame-winner",
+    name: "Ламе Winner рапирное",
+    short: "Ламе Winner",
+    line: "winner",
+    weapons: ["foil"],
+    category: "electric",
+    price: 4800,
+    image: "/gear/lame-foil.jpg",
+    blurb: "Цех Уси. Без рукавов, дешевле немецкого.",
+    story:
+      "Рапирное ламе Winner. Нержавеющая нить, крой по туловищу. Масочный провод докупается отдельно: без него воротник маски не встанет в цепь.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: EU,
+    fit: fitLame,
+    stock: "На складе Уси · отправка 2 дня",
+    specs: specs([
+      ["Оружие", "рапира"],
+      ["Крой", "без рукавов"],
+      ["Цех", "Winner, Уси"],
+    ]),
+  },
+  {
+    id: "shoes-folo",
+    name: "Туфли Folo",
+    short: "Туфли Folo",
+    line: "folo",
+    weapons: ALL,
+    category: "shoe",
+    price: 6100,
+    image: "/gear/shoes.jpg",
+    blurb: "Тонкая подошва, узкая колодка.",
+    story:
+      "Зальные туфли цеха Folo. Подошва не маркая и достаточно тонкая, чтобы слышать дорожку. На три вида оружия одна и та же пара.",
+    hand: false,
+    sizeLabel: "Размер EU",
+    sizes: SHOE,
+    fit: fitShoe,
+    stock: "На складе Уси · отправка 2 дня",
+    specs: specs([
+      ["Подошва", "резина, немаркая"],
+      ["Колодка", "узкая"],
+      ["Цех", "Folo, Уси"],
+    ]),
+  },
 ];
 
 const kitIds: Record<WeaponId, string[]> = {
@@ -712,6 +1118,30 @@ export function productsFor(weapon: WeaponId, category: CategoryId) {
   return products.filter(
     (product) => product.category === category && product.weapons.includes(weapon),
   );
+}
+
+export type CatalogQuery = {
+  cat: CategoryId | "all";
+  weapon: WeaponId | "all";
+  brand: BrandId | "all";
+};
+
+export function catalogProducts(query: CatalogQuery) {
+  return products.filter((product) => {
+    if (query.cat !== "all" && product.category !== query.cat) return false;
+    if (query.weapon !== "all" && !product.weapons.includes(query.weapon)) return false;
+    if (query.brand !== "all" && product.line !== query.brand) return false;
+    return true;
+  });
+}
+
+export function priceFrom(brand: BrandId) {
+  const prices = products.filter((product) => product.line === brand).map((product) => product.price);
+  return prices.length > 0 ? Math.min(...prices) : 0;
+}
+
+export function brandName(id: BrandId) {
+  return brands[id].name;
 }
 
 export function kitFor(weapon: WeaponId) {

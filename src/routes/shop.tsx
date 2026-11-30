@@ -134,9 +134,9 @@ function ShopPage() {
         {list.length === 0 ? (
           <p className="mt-8 text-muted">На этой полке для выбранного оружия пусто.</p>
         ) : (
-          <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="rise-grid mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((product) => (
-              <li key={product.id} className="min-w-0">
+              <li key={product.id} className="rise-in min-w-0">
                 <ProductCard product={product} from={weapon} />
               </li>
             ))}

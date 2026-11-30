@@ -25,12 +25,22 @@ export function Shell({ children }: { children: ReactNode }) {
         Витрина для просмотра: корзина работает, оплата не подключена.
       </p>
       <header className="sticky top-0 z-30 border-b border-line bg-paper/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
           <Link to="/" className="inline-flex h-11 items-center gap-2 font-display text-2xl tracking-wide">
             <span className="inline-block h-5 w-px bg-seal" aria-hidden />
             ГАРДА
           </Link>
-          <nav className="flex items-center gap-1 text-sm" aria-label="Магазин">
+          <nav className="flex flex-wrap items-center justify-end gap-1 text-sm" aria-label="Магазин">
+            <Link
+              to="/catalog"
+              search={{ cat: "all", weapon: "all", brand: "all" }}
+              className="inline-flex h-11 items-center px-2"
+            >
+              Каталог
+            </Link>
+            <Link to="/brands" className="inline-flex h-11 items-center px-2">
+              Марки
+            </Link>
             <Link to="/" className="inline-flex h-11 items-center px-2">
               Оружие
             </Link>

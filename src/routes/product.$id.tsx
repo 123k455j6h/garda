@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/product-card";
 import { cn } from "@/lib/cn";
 import {
   categoryName,
+  brandName,
   formatPrice,
   getProduct,
   isWeapon,
@@ -83,7 +84,13 @@ function ProductView({ product }: { product: Product }) {
           <GearImage src={product.image} alt={product.name} priority />
         </div>
         <div>
-          <p className="text-xs tracking-widest text-muted">{product.line}</p>
+          <Link
+            to="/catalog"
+            search={{ brand: product.line, cat: "all", weapon: "all" }}
+            className="text-xs tracking-widest text-muted hover:text-ink"
+          >
+            {brandName(product.line)}
+          </Link>
           <h1 className="mt-2 font-display text-4xl leading-tight md:text-5xl">{product.name}</h1>
           <p className="mt-3 text-lg">{product.blurb}</p>
           <p className="mt-3 max-w-xl text-sm text-muted">{product.story}</p>
