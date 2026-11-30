@@ -80,7 +80,7 @@ function FilterBar({ query }: { query: CatalogQuery }) {
   const marks = brandsFor({ cat: query.cat, weapon: query.weapon });
 
   return (
-    <div className="sticky top-16 z-20 mt-8 border-y border-line bg-paper/95 backdrop-blur">
+    <div className="mt-8 border-y border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3">
         <ChipRow label="Полка">
           <Chip
