@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductCard } from "@/components/product-card";
-import { brandOrder, brands, isBrand } from "@/data/brands";
+import { brands, isBrand } from "@/data/brands";
 import {
   brandName,
+  brandsFor,
   catalogProducts,
   categories,
   categoryName,
@@ -20,11 +21,14 @@ import {
 import { cn } from "@/lib/cn";
 
 export const Route = createFileRoute("/catalog")({
-  validateSearch: (search: Record<string, unknown>): CatalogQuery => ({
-    cat: isCategory(search.cat) ? search.cat : "all",
-    weapon: isWeapon(search.weapon) ? search.weapon : "all",
-    brand: isBrand(search.brand) ? search.brand : "all",
-  }),
+  validateSearch: (search: Record<string, unknown>): CatalogQuery => {
+    const cat = isCategory(search.cat) ? search.cat : "all";
+    const weapon = isWeapon(search.weapon) ? search.weapon : "all";
+    const requested = isBrand(search.brand) ? search.brand : "all";
+    const brand =
+      requested !== "all" && brandsFor({ cat, weapon }).includes(requested) ? requested : "all";
+    return { cat, weapon, brand };
+  },
   head: ({ match }) => {
     const brand = isBrand(match.search.brand) ? brandName(match.search.brand) : "";
     const cat = isCategory(match.search.cat) ? categoryName(match.search.cat) : "";
@@ -73,17 +77,30 @@ function CatalogPage() {
 }
 
 function FilterBar({ query }: { query: CatalogQuery }) {
+  const marks = brandsFor({ cat: query.cat, weapon: query.weapon });
+
   return (
     <div className="sticky top-16 z-20 mt-8 border-y border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3">
         <ChipRow label="Полка">
-          <Chip search={{ ...query, cat: "all" }} active={query.cat === "all"}>
+          <Chip
+            search={{
+              cat: "all",
+              weapon: query.weapon,
+              brand: keepBrand(query.brand, "all", query.weapon),
+            }}
+            active={query.cat === "all"}
+          >
             Все
           </Chip>
           {categories.map((category) => (
             <Chip
               key={category.id}
-              search={{ ...query, cat: category.id }}
+              search={{
+                cat: category.id,
+                weapon: query.weapon,
+                brand: keepBrand(query.brand, category.id, query.weapon),
+              }}
               active={query.cat === category.id}
             >
               {category.name}
@@ -91,13 +108,24 @@ function FilterBar({ query }: { query: CatalogQuery }) {
           ))}
         </ChipRow>
         <ChipRow label="Оружие">
-          <Chip search={{ ...query, weapon: "all" }} active={query.weapon === "all"}>
+          <Chip
+            search={{
+              cat: query.cat,
+              weapon: "all",
+              brand: keepBrand(query.brand, query.cat, "all"),
+            }}
+            active={query.weapon === "all"}
+          >
             Все
           </Chip>
           {weaponOrder.map((id) => (
             <Chip
               key={id}
-              search={{ ...query, weapon: id }}
+              search={{
+                cat: query.cat,
+                weapon: id,
+                brand: keepBrand(query.brand, query.cat, id),
+              }}
               active={query.weapon === id}
             >
               {weapons[id].name}
@@ -108,7 +136,7 @@ function FilterBar({ query }: { query: CatalogQuery }) {
           <Chip search={{ ...query, brand: "all" }} active={query.brand === "all"}>
             Все
           </Chip>
-          {brandOrder.map((id) => (
+          {marks.map((id) => (
             <Chip
               key={id}
               search={{ ...query, brand: id }}
@@ -121,6 +149,15 @@ function FilterBar({ query }: { query: CatalogQuery }) {
       </div>
     </div>
   );
+}
+
+function keepBrand(
+  brand: BrandId | "all",
+  cat: CategoryId | "all",
+  weapon: WeaponId | "all",
+): BrandId | "all" {
+  if (brand === "all") return "all";
+  return brandsFor({ cat, weapon }).includes(brand) ? brand : "all";
 }
 
 function ChipRow({

@@ -70,7 +70,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div>
             <p className="font-display text-2xl text-ink">ГАРДА</p>
             <p className="mt-1 max-w-sm">
-              Фехтовальное снаряжение с фабрик Уси, Цзянсу. Клинки здесь не продаём — только то, что надевают.
+              Фехтовальная форма Allstar, Uhlmann, Leon Paul, PBT, FWF, Prieur, StM, Absolute и Blue Gauntlet. Клинки не продаём.
             </p>
           </div>
           <p className="max-w-xs">Цены ориентировочные. Заявка остаётся в браузере и никуда не уходит.</p>

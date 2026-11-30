@@ -69,7 +69,7 @@ function Home() {
       <section className="mt-16">
         <div className="grid gap-8 border-b border-line pb-10 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="text-xs tracking-widest text-muted">УСИ · ЦЗЯНСУ</p>
+            <p className="text-xs tracking-widest text-muted">ТРИ ВИДА</p>
             <h2 className="mt-3 font-display text-5xl leading-tight md:text-6xl">Сначала — оружие.</h2>
             {hydrated && saved ? (
               <Link
